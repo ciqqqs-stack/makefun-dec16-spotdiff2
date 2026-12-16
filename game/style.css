@@ -1,0 +1,95 @@
+/* The Clockwork Observatory — deep indigo + brass frame */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#f6ecd8;--muted:#b9b3d9;--brass:#e0a83c;--brass2:#ffd97a;
+  --panel:#232046;--panel2:#2e2960;--line:#4a4385;--good:#7fe7a0;--bad:#ff8fa3;
+}
+html,body{height:100%}
+body{
+  font-family:Georgia,"Times New Roman",serif;color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 15% -10%,#4a4385 0,transparent 60%),
+    radial-gradient(900px 600px at 90% 110%,#6b3a63 0,transparent 55%),
+    linear-gradient(160deg,#171433,#241d4d 55%,#1a1440);
+  min-height:100vh;padding:14px 18px 10px;overflow-x:hidden;
+}
+#app{max-width:1360px;margin:0 auto}
+header#hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.brand{display:flex;gap:10px;align-items:center;min-width:238px}
+.gear{font-size:34px;color:var(--brass);text-shadow:0 2px 14px rgba(224,168,60,.55);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand h1{font-size:20px;white-space:nowrap;letter-spacing:.4px;color:var(--brass2)}
+.brand p{color:var(--muted);font-style:italic;font-size:12px;white-space:nowrap;margin-top:2px}
+.stats{display:flex;gap:8px;flex:1;justify-content:center;flex-wrap:wrap}
+.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:12px;padding:5px 10px;text-align:center;min-width:62px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.stat .k{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-size:18px;font-weight:700;color:var(--ink)}
+.stat.big{background:linear-gradient(180deg,#8a6224,#6b4a16);border-color:var(--brass)}
+.stat.big .k{color:#ffe9b0}.stat.big .v{font-size:26px;color:#fff7e0}
+#hearts{color:var(--bad);letter-spacing:2px}
+#timer.low{color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.tools{display:flex;gap:8px}
+button{font-family:inherit;cursor:pointer;color:var(--ink);
+  background:linear-gradient(180deg,#3a3570,#2a2660);border:1px solid var(--line);
+  border-radius:11px;padding:8px 11px;font-size:14px;white-space:nowrap;transition:.15s}
+button:hover{border-color:var(--brass);transform:translateY(-1px)}
+button.on{background:linear-gradient(180deg,#8a6224,#6b4a16);border-color:var(--brass2)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+
+#board{position:relative;display:flex;gap:14px;align-items:flex-start;justify-content:center}
+.panelWrap{flex:1;max-width:660px}
+.panelWrap figcaption{text-align:center;color:var(--muted);font-style:italic;margin-bottom:5px;font-size:14px;letter-spacing:1px}
+.panelWrap canvas{width:100%;height:auto;display:block;border-radius:14px;cursor:crosshair;
+  border:3px solid var(--brass);box-shadow:0 14px 38px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.3);background:#222}
+#divider{align-self:center;width:44px;height:44px;flex:0 0 44px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffd97a,#b9822e);color:#3a2a08;
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;
+  box-shadow:0 6px 18px rgba(0,0,0,.5);margin-top:26px}
+#lens{position:absolute;pointer-events:none;border-radius:50%;border:4px solid var(--brass2);
+  box-shadow:0 12px 34px rgba(0,0,0,.65);z-index:6;background:#222}
+#toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:7;
+  background:rgba(23,20,51,.92);border:1px solid var(--brass);color:var(--brass2);
+  padding:9px 20px;border-radius:999px;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+
+footer#bar{display:flex;align-items:center;gap:18px;margin-top:10px;flex-wrap:wrap}
+#progress{display:flex;gap:6px}
+#progress i{width:17px;height:17px;border-radius:50%;border:2px solid var(--brass);
+  display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#3a2a08;background:transparent}
+#progress i.done{background:radial-gradient(circle at 35% 30%,#ffd97a,#e0a83c)}
+#message{flex:1;font-size:16px;color:var(--ink);min-height:22px}
+.keys{color:var(--muted);font-size:12.5px}
+
+#overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  background:rgba(13,10,34,.55);backdrop-filter:blur(2px);padding:16px}
+#overlay[hidden]{display:none}
+.card{width:min(640px,94vw);max-height:94vh;overflow:auto;text-align:center;
+  background:linear-gradient(180deg,#2e2960,#201b4a);border:2px solid var(--brass);
+  border-radius:22px;padding:30px 38px;box-shadow:0 26px 70px rgba(0,0,0,.7)}
+.moonBadge{font-size:26px;color:var(--brass2);letter-spacing:8px}
+.card h2{font-size:46px;line-height:1.08;color:var(--brass2);margin:8px 0 10px;text-shadow:0 3px 20px rgba(224,168,60,.35)}
+.tag{color:var(--ink);font-size:17px;line-height:1.45}
+.sceneList{margin:18px auto 6px;text-align:left;max-width:480px;display:grid;gap:8px}
+.sceneList div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+.sceneList b{display:block;font-size:15.5px}
+.sceneList span{color:var(--muted);font-style:italic;font-size:13.5px}
+.how{color:var(--muted);line-height:1.5;margin:14px auto;max-width:500px;font-size:14.5px}
+.diffRow{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.diffRow button{padding:11px 16px;font-size:16px}
+.diffRow button small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+.diffRow button.sel{background:linear-gradient(180deg,#8a6224,#6b4a16);border-color:var(--brass2)}
+.diffRow button.sel small{color:#ffe9b0}
+.primary{background:linear-gradient(180deg,#f0b84a,#c98a26);color:#33230a;border-color:var(--brass2);
+  font-size:20px;font-weight:700;padding:14px 38px;border-radius:999px;box-shadow:0 10px 26px rgba(224,168,60,.4)}
+.ghost{margin-left:10px;padding:13px 24px;border-radius:999px}
+.best{color:var(--muted);margin-top:14px;font-style:italic}
+.endStats{display:flex;gap:10px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.endStats div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 18px}
+.endStats b{display:block;font-size:24px;color:var(--brass2)}
+.endStats span{color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+@media (max-width:900px){
+  #board{flex-direction:column;align-items:center}
+  #divider{transform:rotate(90deg);margin:0}
+  .brand h1{font-size:20px}.card h2{font-size:34px}
+}

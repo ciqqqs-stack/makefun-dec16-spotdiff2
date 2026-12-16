@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Observatory — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="gear" aria-hidden="true">⚙</div>
+      <div>
+        <h1>The Clockwork Observatory</h1>
+        <p id="sceneLabel">Spot the difference</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat big"><span class="k">Remaining</span><span class="v" id="remaining">–</span></div>
+      <div class="stat"><span class="k">Found</span><span class="v" id="foundCount">0/0</span></div>
+      <div class="stat"><span class="k">Time</span><span class="v" id="timer">0:00</span></div>
+      <div class="stat"><span class="k">Hearts</span><span class="v" id="hearts">♥♥♥</span></div>
+      <div class="stat"><span class="k">Score</span><span class="v" id="score">0</span></div>
+      <div class="stat"><span class="k">Combo</span><span class="v" id="combo">×1</span></div>
+    </div>
+    <div class="tools">
+      <button id="hintBtn" title="Hint (H)">✦ Hint <span id="hintsLeft"></span></button>
+      <button id="zoomBtn" title="Magnifier (Z)">⌕ Zoom</button>
+      <button id="pauseBtn" title="Pause (P)">❚❚</button>
+      <button id="muteBtn" title="Mute (M)">♪</button>
+      <button id="restartBtn" title="Restart level (R)">↻</button>
+    </div>
+  </header>
+
+  <section id="board">
+    <figure class="panelWrap">
+      <figcaption>Original</figcaption>
+      <canvas id="panelA" width="640" height="480"></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="panelWrap">
+      <figcaption>Spot the changes</figcaption>
+      <canvas id="panelB" width="640" height="480"></canvas>
+    </figure>
+    <canvas id="lens" width="220" height="220" hidden></canvas>
+    <div id="toast" hidden></div>
+  </section>
+
+  <footer id="bar">
+    <div id="progress" aria-label="progress"></div>
+    <p id="message">Click either picture where they differ.</p>
+    <p class="keys">Arrows aim · Tab switch picture · Enter mark · H hint · Z magnifier · P pause · R restart · M mute</p>
+  </footer>
+
+  <section id="overlay">
+    <div class="card" id="titleCard">
+      <div class="moonBadge">☾ ⚙ ☀</div>
+      <h2>The Clockwork<br>Observatory</h2>
+      <p class="tag">Three illustrated places, twelve secrets each.<br>
+      Two pictures look alike — they are lying.</p>
+      <div class="sceneList">
+        <div><b>1 · Alpine Observatory Terrace</b><span>dawn, a cat, one smug owl</span></div>
+        <div><b>2 · Reef Research Dome</b><span>a turtle may or may not visit</span></div>
+        <div><b>3 · Autumn Bookshop Street</b><span>leaf-fall on Clockwork Lane</span></div>
+      </div>
+      <p class="how">Click <b>either</b> picture to ring a difference. Combos pay more,
+      a wrong guess costs a heart and 5 seconds. Every run shuffles which
+      differences are hiding.</p>
+      <div class="diffRow" role="group" aria-label="difficulty">
+        <button data-diff="cozy">Cozy<small>7 differences · 5:00 · 5 hints</small></button>
+        <button data-diff="classic" class="sel">Classic<small>10 differences · 3:30 · 3 hints</small></button>
+        <button data-diff="sharp">Sharp Eye<small>all 12 · 3:00 · 1 hint · tight rings</small></button>
+      </div>
+      <button id="playBtn" class="primary">▶ &nbsp;Start the hunt</button>
+      <p class="best" id="bestLine"></p>
+    </div>
+
+    <div class="card" id="endCard" hidden>
+      <div class="moonBadge" id="endBadge">★ ★ ★</div>
+      <h2 id="endTitle">Level complete</h2>
+      <p class="tag" id="endText"></p>
+      <div class="endStats" id="endStats"></div>
+      <button id="nextBtn" class="primary">Next scene →</button>
+      <button id="againBtn" class="ghost">Play again</button>
+    </div>
+  </section>
+</main>
+<script src="scenes.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
