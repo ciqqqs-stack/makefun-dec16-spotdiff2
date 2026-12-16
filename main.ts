@@ -1,3 +1,7 @@
+// The Clockwork Observatory — Spot the Difference: hand-in program for the
+// 2026-12-16 spot-the-difference round. It stages the three-scene game and its
+// four screenshots into the output folder, then asks the vendored dossier
+// builder to summarise them for the judge. No network, no dependencies.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +25,8 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const observatoryBanner = 'clockwork-observatory: staging game, screenshots and dossier';
+console.log(observatoryBanner);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
